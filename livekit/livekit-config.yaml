@@ -1,0 +1,24 @@
+port: 7880
+log_level: info
+rtc:
+    tcp_port: 7881
+    port_range_start: 50000
+    port_range_end: 50300
+    use_external_ip: true
+redis:
+    address: localhost:6379
+    username: ""
+    password: ""
+    db: 0
+keys:
+    devkey: CHANGE_ME_LIVEKIT_API_SECRET
+turn:
+    enabled: true
+    domain: livekit.pdc.higorlino.dev
+    tls_port: 5349
+    udp_port: 5349
+    cert_file: /data/caddy/certificates/acme-v02.api.letsencrypt.org-directory/livekit.pdc.higorlino.dev/livekit.pdc.higorlino.dev.crt
+    key_file: /data/caddy/certificates/acme-v02.api.letsencrypt.org-directory/livekit.pdc.higorlino.dev/livekit.pdc.higorlino.dev.key
+logging:
+    json: false
+    level: info

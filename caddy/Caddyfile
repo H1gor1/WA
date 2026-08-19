@@ -1,0 +1,59 @@
+api.higorlino.dev {
+    handle /api/* {
+        reverse_proxy api:8080
+    }
+    handle /ws {
+        reverse_proxy api:8080
+    }
+    respond "ok" 200
+}
+
+cdn.higorlino.dev {
+    reverse_proxy minio:9000
+}
+
+wppbot.higorlino.dev {
+    reverse_proxy whatsappstickerbot-app-1:3000
+}
+
+livekit.pdc.higorlino.dev {
+    reverse_proxy host.docker.internal:7880
+}
+
+pdc.higorlino.dev {
+    handle /ws/* {
+        reverse_proxy play:3001
+    }
+    handle /api/* {
+        uri strip_prefix /api
+        reverse_proxy back:8080
+    }
+    handle /uploader/* {
+        uri strip_prefix /uploader
+        reverse_proxy uploader:8080
+    }
+    handle /icon/* {
+        uri strip_prefix /icon
+        reverse_proxy icon:8080
+    }
+    handle /lettericons/* {
+        reverse_proxy icon:8080
+    }
+    handle /map-storage/* {
+        uri strip_prefix /map-storage
+        reverse_proxy map-storage:3000
+    }
+    handle {
+        reverse_proxy play:3000
+    }
+}
+
+# ─────────────────────────────────────────────────────────────
+#  Adicione aqui novas rotas, ex:
+#  meuapp.higorlino.dev {
+#      reverse_proxy nome-do-container:porta
+#  }
+#  Lembre-se de colocar o container na mesma rede do caddy
+#  (adicione a rede no docker-compose do projeto e inclua-a
+#  nas `networks` deste docker-compose.yml).
+# ─────────────────────────────────────────────────────────────

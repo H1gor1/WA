@@ -1,0 +1,38 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "127.0.0.1:2019:2019"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - cantinhov2_chat-net
+      - whatsappstickerbot_default
+      - workadventure_default
+      # - api-frontend_default   # descomente quando o runpulse estiver ativo
+
+networks:
+  cantinhov2_chat-net:
+    external: true
+  whatsappstickerbot_default:
+    external: true
+  workadventure_default:
+    external: true
+  # api-frontend_default:
+  #   external: true
+
+volumes:
+  caddydata:
+    external: true
+    name: cantinhov2_caddydata
+  caddyconfig:
+    external: true
+    name: cantinhov2_caddyconfig

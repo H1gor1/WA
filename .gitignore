@@ -1,0 +1,10 @@
+# Segredos — NUNCA subir
+.env
+**/.env
+
+# Docker
+data/
+*.log
+
+# OS
+.DS_Store
